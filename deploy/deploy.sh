@@ -1,7 +1,8 @@
 #!/bin/sh
 # Updates the site to the latest commit of main on GitHub.
 #
-# Run by the webhook receiver (deployhook) after each push, or by hand:
+# Run by bzi-webhook (git.arnaudmorin.fr/arnaud/bzi-webhook) after each
+# push to main, or by hand:
 #   /root/ratelmenuiserie/deploy/deploy.sh
 #
 # If the build fails (for example a mistake in a YAML file), the running
