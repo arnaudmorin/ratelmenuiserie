@@ -1,0 +1,24 @@
+{{define "content"}}{{$e := .Site.Entreprise}}
+<article class="wrap prose">
+  <h1>Mentions légales</h1>
+
+  <h2>Éditeur du site</h2>
+  <p>{{$e.Nom}}<br>Gérant et directeur de la publication : {{$e.Gerant}}<br>
+  {{range $e.Adresse}}{{.}}<br>{{end}}
+  SIRET {{$e.Siret}}<br>
+  Téléphone : <a href="tel:{{$e.TelephoneLien}}">{{$e.Telephone}}</a>{{with $e.Email}}<br>E-mail : <a href="mailto:{{.}}">{{.}}</a>{{end}}</p>
+
+  <h2>Hébergement</h2>
+  <p>{{.Site.Mentions.Hebergeur}}</p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>Les textes et les photographies de ce site sont la propriété de {{$e.Gerant}}. Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+
+  <h2>Données personnelles et cookies</h2>
+  <p>Ce site ne collecte aucune donnée personnelle : il n’a ni formulaire, ni compte, ni outil de mesure d’audience, et ne dépose aucun cookie. Les journaux techniques du serveur (adresse IP, page demandée) sont conservés pour une durée limitée, pour la sécurité du site.</p>
+  <p>Les photos publiées sont ré-encodées : les informations qu’elles contenaient (lieu, appareil, date) sont retirées.</p>
+
+  <h2>Droit applicable</h2>
+  <p>Le présent site est soumis au droit français.</p>
+</article>
+{{end}}

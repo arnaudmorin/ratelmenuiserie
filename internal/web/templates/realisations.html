@@ -1,0 +1,17 @@
+{{define "content"}}
+<section class="wrap page-head">
+  <h1>Réalisations</h1>
+  <p class="lead">Un aperçu des meubles, placards, portes et aménagements fabriqués et posés à l’atelier depuis {{.Site.Entreprise.Depuis}}.</p>
+  <nav class="filters" aria-label="Filtrer par catégorie">
+    {{range .Data.Filtres}}
+    <a href="/realisations{{if .Cle}}?c={{.Cle}}{{end}}"{{if .Actif}} aria-current="page"{{end}}>{{.Libelle}} <span>{{.Nombre}}</span></a>
+    {{end}}
+  </nav>
+</section>
+<section class="wrap section section--tight">
+  <ul class="cards">
+    {{range .Data.Projets}}{{template "card" .}}{{end}}
+  </ul>
+</section>
+{{template "cta" .}}
+{{end}}

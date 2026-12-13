@@ -1,0 +1,18 @@
+# Checks every change: a red cross on GitHub means the site will not be
+# updated, and the message explains which line to fix.
+name: Vérification
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Vérifier les textes et les photos
+        run: go run . check
+      - name: Tests
+        run: go vet ./... && go test ./...

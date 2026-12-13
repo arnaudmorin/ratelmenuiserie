@@ -1,0 +1,18 @@
+{{define "card"}}
+<li class="card">
+  <a href="/realisations/{{.Slug}}">
+    {{$p := index .Photos 0}}
+    <img src="{{photo "s" $p}}" width="{{photoW $p}}" height="{{photoH $p}}" alt="{{.Titre}}" loading="lazy">
+    <span class="card__title">{{.Titre}}</span>
+    <span class="card__meta">{{categorie .Categorie}}{{if gt (len .Photos) 1}} · {{len .Photos}} photos{{end}}</span>
+  </a>
+</li>
+{{end}}
+
+{{define "cta"}}
+<section class="wrap cta">
+  <p>Un projet du même genre ?</p>
+  <a class="btn" href="tel:{{.Site.Entreprise.TelephoneLien}}">Appeler le {{.Site.Entreprise.Telephone}}</a>
+</section>
+{{end}}
+

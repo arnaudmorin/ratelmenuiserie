@@ -1,0 +1,114 @@
+# Textes et coordonnées du site.
+#
+# Règle simple : le texte se met toujours entre guillemets "comme ceci".
+# Pour un guillemet dans le texte, utiliser les guillemets français « » ou
+# l'apostrophe ’.
+#
+# Après chaque modification sur GitHub, le site se met à jour tout seul en
+# une ou deux minutes. Si le fichier contient une erreur, le site garde
+# l'ancienne version et GitHub affiche une croix rouge sur la modification.
+
+entreprise:
+  nom: "Ratel Menuiserie"
+  gerant: "Jean-François Ratel"
+  metier: "Menuisier · Ébéniste"
+  # Le numéro tel qu'on l'affiche, puis tel qu'on l'appelle.
+  telephone: "06 51 06 21 22"
+  telephone_lien: "+33651062122"
+  # Facultatif : laisser vide "" pour ne pas afficher d'adresse e-mail.
+  email: ""
+  adresse:
+    - "7 bis rue de Daubeuf"
+    - "27430 Daubeuf-près-Vatteville"
+  horaires: "Du lundi au vendredi, de 8 h à 17 h"
+  zone: "Dans un rayon de 50 km autour des Andelys"
+  assurance: "RC Pro et garantie décennale MAAF"
+  siret: "808 183 388 00020"
+  depuis: "2015"
+
+accueil:
+  surtitre: "Menuisier · Ébéniste — Daubeuf-près-Vatteville, Eure"
+  titre: "Meubles et menuiseries sur mesure, fabriqués à la main."
+  texte: "Je conçois, fabrique et pose vos meubles, placards, portes et aménagements extérieurs, dans l’essence de bois de votre choix et en respectant votre budget."
+  photo: "habillage-des-murs-1.jpg"
+  legende: "Habillage des murs : boiseries et portes intégrées"
+  chiffres:
+    - valeur: "2015"
+      texte: "Création de l’atelier"
+    - valeur: "+20 ans"
+      texte: "de passion pour le bois"
+    - valeur: "50 km"
+      texte: "autour des Andelys"
+
+services:
+  titre: "Ce que je fais"
+  intro: "De la conception à la pose, je m’occupe de tout : vous avez un seul interlocuteur du premier croquis jusqu’au service après-vente."
+  liste:
+    - titre: "Agencement intérieur"
+      texte: "Des aménagements qui s’intègrent à votre intérieur, avec des finitions soignées et des matériaux de qualité."
+      photo: "placards-sous-escalier-1.jpg"
+      exemples:
+        - "Placards et dressings"
+        - "Cuisines"
+        - "Salles de bain"
+        - "Portes intérieures"
+        - "Étagères"
+        - "Parquet massif ou stratifié"
+    - titre: "Ébénisterie"
+      texte: "Création de mobilier en bois, ancien ou moderne : tables, buffets, vaisseliers, commodes, bibliothèques…"
+      photo: "meuble-tv-en-chene.jpg"
+      exemples:
+        - "Tables"
+        - "Buffets et vaisseliers"
+        - "Commodes et chevets"
+        - "Bibliothèques"
+        - "Meubles TV"
+    - titre: "Aménagement extérieur"
+      texte: "Des bois adaptés à l’extérieur pour donner à votre jardin et à votre maison le visuel que vous avez imaginé."
+      photo: "portails-et-barrieres-en-iroko-1.jpg"
+      exemples:
+        - "Portails en chêne, pin ou iroko"
+        - "Terrasses"
+        - "Volets"
+        - "Portes d’entrée et de garage"
+        - "Abris de jardin et appentis"
+        - "Ruches"
+    - titre: "Transformation et restauration"
+      texte: "Le meuble de famille montre des signes de faiblesse, ou ne correspond plus à vos besoins ? Je peux le remettre en état ou lui donner une seconde vie."
+      photo: "secretaire.jpg"
+      exemples:
+        - "Mobilier ancien (tables, chaises, maies…)"
+        - "Relooking de meubles"
+        - "Passe-plats"
+        - "Aménagement de caravane"
+
+etapes:
+  titre: "Un projet en trois étapes"
+  liste:
+    - titre: "Conception"
+      texte: "Je viens chez vous étudier le projet, prendre les mesures et vous conseiller. Vous recevez un devis gratuit et détaillé."
+    - titre: "Fabrication"
+      texte: "Le meuble est fabriqué à l’atelier, sur mesure, dans l’essence de bois choisie ensemble."
+    - titre: "Pose"
+      texte: "Je livre et j’installe moi-même, puis j’assure le service après-vente."
+
+artisan:
+  titre: "De la passion au métier"
+  texte:
+    - "Pendant plus de vingt ans, j’ai travaillé le bois pour mes amis, mes proches et ma famille. En 2014, j’ai décidé d’en faire mon métier et j’ai obtenu le diplôme de menuisier fabricant de menuiserie, mobilier et agencement."
+    - "En 2015, j’ai créé Ratel Menuiserie. Depuis, je donne vie aux projets de mes clients, particuliers comme professionnels, avec toutes les essences de bois."
+  essences:
+    - "Chêne"
+    - "Hêtre"
+    - "Pin"
+    - "Sapin"
+    - "Douglas"
+    - "Iroko et bois exotiques"
+
+contact:
+  titre: "Parlons de votre projet"
+  texte: "Appelez-moi pour décrire votre projet : je peux me rendre sur place pour l’étudier avec vous et vous conseiller sur les différentes possibilités. Le devis est gratuit."
+
+# Pour la page « Mentions légales ».
+mentions:
+  hebergeur: "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France"

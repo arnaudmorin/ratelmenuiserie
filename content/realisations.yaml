@@ -1,0 +1,300 @@
+# Réalisations affichées sur le site.
+#
+# Pour ajouter un projet :
+#   1. Déposer les photos dans le dossier content/photos/
+#   2. Ajouter un bloc ci-dessous (copier un bloc existant et l'adapter).
+#
+# Champs :
+#   titre        : le nom du projet, entre guillemets (obligatoire)
+#   categorie    : mobilier, rangements, cuisine-bain, interieur ou exterieur
+#   description  : une phrase, entre guillemets (facultatif)
+#   accueil      : true pour le montrer sur la page d'accueil (facultatif)
+#   photos       : la liste des fichiers ; la première est la photo principale
+#
+# Les projets apparaissent dans l'ordre de ce fichier : mettre les plus
+# récents en haut.
+
+- titre: "Vaisselier"
+  categorie: mobilier
+  description: "Vaisselier patiné blanc, portes vitrées et tiroirs."
+  accueil: true
+  photos:
+    - vaisselier.jpg
+
+- titre: "Meuble TV en chêne"
+  categorie: mobilier
+  description: "Meuble TV massif avec niches et tiroir."
+  photos:
+    - meuble-tv-en-chene.jpg
+
+- titre: "Tables"
+  categorie: mobilier
+  description: "Tables de salon et de cuisine, sur mesure."
+  photos:
+    - tables-1.jpg
+    - tables-2.jpg
+    - tables-3.jpg
+    - tables-4.jpg
+
+- titre: "Table bar"
+  categorie: mobilier
+  photos:
+    - table-bar.jpg
+
+- titre: "Bureau"
+  categorie: mobilier
+  photos:
+    - bureau.jpg
+
+- titre: "Chevets"
+  categorie: mobilier
+  photos:
+    - chevets.jpg
+
+- titre: "Commodes"
+  categorie: mobilier
+  photos:
+    - commodes-1.jpg
+    - commodes-2.jpg
+
+- titre: "Lit avec tiroirs"
+  categorie: mobilier
+  photos:
+    - lit-avec-tiroirs.jpg
+
+- titre: "Cubes dessertes sur roulettes"
+  categorie: mobilier
+  photos:
+    - cubes-dessertes-sur-roulettes.jpg
+
+- titre: "Bibliothèques"
+  categorie: mobilier
+  accueil: true
+  photos:
+    - bibliotheques-1.jpg
+    - bibliotheques-2.jpg
+
+- titre: "Secrétaire"
+  categorie: mobilier
+  description: "Secrétaire en bois massif."
+  photos:
+    - secretaire.jpg
+
+- titre: "Rangement de salon"
+  categorie: mobilier
+  photos:
+    - rangement-de-salon.jpg
+
+- titre: "Comptoirs d'accueil"
+  categorie: mobilier
+  photos:
+    - comptoirs-d-accueil-1.jpg
+    - comptoirs-d-accueil-2.jpg
+
+- titre: "Placards sous escalier"
+  categorie: rangements
+  description: "Chaque marche exploitée : tiroirs, portes et casiers."
+  photos:
+    - placards-sous-escalier-1.jpg
+    - placards-sous-escalier-2.jpg
+    - placards-sous-escalier-3.jpg
+    - placards-sous-escalier-4.jpg
+    - placards-sous-escalier-5.jpg
+
+- titre: "Placards sous pente"
+  categorie: rangements
+  photos:
+    - placards-sous-pente-1.jpg
+    - placards-sous-pente-2.jpg
+
+- titre: "Dressings"
+  categorie: rangements
+  description: "Penderies, étagères et tiroirs à la dimension de la pièce."
+  accueil: true
+  photos:
+    - dressings-1.jpg
+    - dressings-2.jpg
+    - dressings-3.jpg
+    - dressings-4.jpg
+    - dressings-5.jpg
+
+- titre: "Buanderie"
+  categorie: rangements
+  photos:
+    - buanderie-1.jpg
+    - buanderie-2.jpg
+
+- titre: "Placard de rangement"
+  categorie: rangements
+  photos:
+    - placard-de-rangement.jpg
+
+- titre: "Cuisine en chêne"
+  categorie: cuisine-bain
+  description: "Cuisine complète : fabrication, montage et pose."
+  accueil: true
+  photos:
+    - cuisine-en-chene-1.jpg
+    - cuisine-en-chene-2.jpg
+    - cuisine-en-chene-3.jpg
+    - cuisine-en-chene-4.jpg
+    - cuisine-en-chene-5.jpg
+
+- titre: "Salles de bain"
+  categorie: cuisine-bain
+  photos:
+    - salles-de-bain-1.jpg
+    - salles-de-bain-2.jpg
+    - salles-de-bain-3.jpg
+    - salles-de-bain-4.jpg
+
+- titre: "Meubles de salle de bain en chêne"
+  categorie: cuisine-bain
+  description: "Meubles vasque en chêne massif."
+  accueil: true
+  photos:
+    - meubles-de-salle-de-bain-en-chene-1.jpg
+    - meubles-de-salle-de-bain-en-chene-2.jpg
+
+- titre: "Habillage des murs"
+  categorie: interieur
+  description: "Boiseries et lambris moulurés, portes intégrées."
+  photos:
+    - habillage-des-murs-1.jpg
+    - habillage-des-murs-2.jpg
+    - habillage-des-murs-3.jpg
+    - habillage-des-murs-4.jpg
+    - habillage-des-murs-5.jpg
+
+- titre: "Boiseries"
+  categorie: interieur
+  photos:
+    - boiseries.jpg
+
+- titre: "Portes intérieures"
+  categorie: interieur
+  photos:
+    - portes-interieures-1.jpg
+    - portes-interieures-2.jpg
+    - portes-interieures-3.jpg
+
+- titre: "Porte intérieure en chêne"
+  categorie: interieur
+  accueil: true
+  photos:
+    - porte-interieure-en-chene.jpg
+
+- titre: "Portails et barrières en iroko"
+  categorie: exterieur
+  description: "Iroko massif, lames horizontales ou verticales."
+  photos:
+    - portails-et-barrieres-en-iroko-1.jpg
+    - portails-et-barrieres-en-iroko-2.jpg
+    - portails-et-barrieres-en-iroko-3.jpg
+
+- titre: "Portails en chêne"
+  categorie: exterieur
+  accueil: true
+  photos:
+    - portails-en-chene-1.jpg
+    - portails-en-chene-2.jpg
+    - portails-en-chene-3.jpg
+
+- titre: "Portes d'entrée"
+  categorie: exterieur
+  photos:
+    - portes-d-entree-1.jpg
+    - portes-d-entree-2.jpg
+
+- titre: "Portes de garage"
+  categorie: exterieur
+  photos:
+    - portes-de-garage.jpg
+
+- titre: "Volets"
+  categorie: exterieur
+  photos:
+    - volets-1.jpg
+    - volets-2.jpg
+    - volets-3.jpg
+
+- titre: "Terrasses"
+  categorie: exterieur
+  description: "Terrasses en bois, conçues et posées sur place."
+  accueil: true
+  photos:
+    - terrasses-1.jpg
+    - terrasses-2.jpg
+    - terrasses-3.jpg
+    - terrasses-4.jpg
+
+- titre: "Bancs de jardin"
+  categorie: exterieur
+  photos:
+    - bancs-de-jardin-1.jpg
+    - bancs-de-jardin-2.jpg
+    - bancs-de-jardin-3.jpg
+
+- titre: "Jardinières"
+  categorie: exterieur
+  photos:
+    - jardinieres-1.jpg
+    - jardinieres-2.jpg
+    - jardinieres-3.jpg
+    - jardinieres-4.jpg
+
+- titre: "Poteau en iroko"
+  categorie: exterieur
+  photos:
+    - poteau-en-iroko-1.jpg
+    - poteau-en-iroko-2.jpg
+
+- titre: "Barrières de terrasse"
+  categorie: exterieur
+  photos:
+    - barrieres-de-terrasse-1.jpg
+    - barrieres-de-terrasse-2.jpg
+
+- titre: "Portillon et barrière"
+  categorie: exterieur
+  photos:
+    - portillon-et-barriere.jpg
+
+- titre: "Rambarde"
+  categorie: exterieur
+  photos:
+    - rambarde.jpg
+
+- titre: "Appentis"
+  categorie: exterieur
+  photos:
+    - appentis-1.jpg
+    - appentis-2.jpg
+    - appentis-3.jpg
+
+- titre: "Auvent de portail"
+  categorie: exterieur
+  photos:
+    - auvent-de-portail-1.jpg
+    - auvent-de-portail-2.jpg
+
+- titre: "Portes de cave"
+  categorie: exterieur
+  photos:
+    - portes-de-cave-1.jpg
+    - portes-de-cave-2.jpg
+
+- titre: "Rénovation d'abri de jardin"
+  categorie: exterieur
+  photos:
+    - renovation-d-abri-de-jardin-1.jpg
+    - renovation-d-abri-de-jardin-2.jpg
+    - renovation-d-abri-de-jardin-3.jpg
+
+- titre: "Cabine de plage"
+  categorie: exterieur
+  description: "Petite cabine en bois brut pour le jardin."
+  accueil: true
+  photos:
+    - cabine-de-plage.jpg
+

@@ -1,0 +1,25 @@
+# Receives the GitHub webhook and redeploys the site.
+#
+#   install -m 0755 deployhook /usr/local/bin/ratelmenuiserie-deployhook
+#   install -m 0600 /dev/null /etc/ratelmenuiserie-deployhook.env
+#   echo "DEPLOY_SECRET=$(openssl rand -hex 24)" > /etc/ratelmenuiserie-deployhook.env
+#   cp deploy/ratelmenuiserie-deployhook.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now ratelmenuiserie-deployhook
+#
+# Logs of the deployments: journalctl -u ratelmenuiserie-deployhook -f
+
+[Unit]
+Description=Ratel Menuiserie: deploy on GitHub push
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/ratelmenuiserie-deployhook.env
+Environment=DEPLOY_ADDR=127.0.0.1:8097
+Environment=DEPLOY_SCRIPT=/root/ratelmenuiserie/deploy/deploy.sh
+ExecStart=/usr/local/bin/ratelmenuiserie-deployhook
+Restart=on-failure
+# Runs as root: the deploy script needs git in /root and Docker.
+
+[Install]
+WantedBy=multi-user.target

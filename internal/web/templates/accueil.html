@@ -1,0 +1,98 @@
+{{define "content"}}{{$s := .Site}}
+<section class="hero wrap">
+  <div class="hero__text">
+    <p class="eyebrow">{{$s.Accueil.Surtitre}}</p>
+    <h1 class="hero__title">{{$s.Accueil.Titre}}</h1>
+    <p class="lead">{{$s.Accueil.Texte}}</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Demander un devis gratuit</a>
+      <a class="link-arrow" href="/realisations">Voir les réalisations</a>
+    </div>
+    {{with $s.Accueil.Chiffres}}
+    <dl class="facts">
+      {{range .}}<div><dt>{{.Valeur}}</dt><dd>{{.Texte}}</dd></div>{{end}}
+    </dl>
+    {{end}}
+  </div>
+  <figure class="hero__photo">
+    <img src="{{photo "l" $s.Accueil.Photo}}" width="{{photoW $s.Accueil.Photo}}" height="{{photoH $s.Accueil.Photo}}" alt="{{$s.Accueil.Legende}}" fetchpriority="high">
+    {{with $s.Accueil.Legende}}<figcaption>{{.}}</figcaption>{{end}}
+  </figure>
+</section>
+
+<section class="section wrap" id="services">
+  <header class="section__head">
+    <h2>{{$s.Services.Titre}}</h2>
+    <p>{{$s.Services.Intro}}</p>
+  </header>
+  <ol class="services">
+    {{range $i, $sv := $s.Services.Liste}}
+    <li class="service">
+      <span class="service__num">{{pad2 (plus1 $i)}}</span>
+      <div class="service__body">
+        <h3>{{$sv.Titre}}</h3>
+        <p>{{$sv.Texte}}</p>
+        {{with $sv.Exemples}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+      <img class="service__photo" src="{{photo "s" $sv.Photo}}" width="{{photoW $sv.Photo}}" height="{{photoH $sv.Photo}}" alt="" loading="lazy">
+    </li>
+    {{end}}
+  </ol>
+</section>
+
+{{with .Data.Featured}}
+<section class="section wrap">
+  <header class="section__head section__head--row">
+    <h2>Quelques réalisations</h2>
+    <a class="link-arrow" href="/realisations">Voir les {{$.Data.Total}} projets</a>
+  </header>
+  <ul class="cards">
+    {{range .}}{{template "card" .}}{{end}}
+  </ul>
+</section>
+{{end}}
+
+<section class="band">
+  <div class="wrap">
+    <h2>{{$s.Etapes.Titre}}</h2>
+    <ol class="steps">
+      {{range $i, $e := $s.Etapes.Liste}}
+      <li>
+        <span class="steps__num">{{pad2 (plus1 $i)}}</span>
+        <h3>{{$e.Titre}}</h3>
+        <p>{{$e.Texte}}</p>
+      </li>
+      {{end}}
+    </ol>
+  </div>
+</section>
+
+<section class="section wrap artisan" id="atelier">
+  <div class="artisan__text">
+    <h2>{{$s.Artisan.Titre}}</h2>
+    {{range $s.Artisan.Texte}}<p>{{.}}</p>{{end}}
+    <p class="signature">{{$s.Entreprise.Gerant}}</p>
+  </div>
+  {{with $s.Artisan.Essences}}
+  <div class="artisan__woods">
+    <h3>Les essences travaillées</h3>
+    <ul class="woods">{{range .}}<li>{{.}}</li>{{end}}</ul>
+  </div>
+  {{end}}
+</section>
+
+<section class="section wrap contact" id="contact">
+  <div class="contact__main">
+    <h2>{{$s.Contact.Titre}}</h2>
+    <p class="lead">{{$s.Contact.Texte}}</p>
+    <a class="contact__phone" href="tel:{{$s.Entreprise.TelephoneLien}}">{{$s.Entreprise.Telephone}}</a>
+    {{with $s.Entreprise.Email}}<a class="contact__mail" href="mailto:{{.}}">{{.}}</a>{{end}}
+  </div>
+  <dl class="contact__info">
+    <div><dt>Atelier</dt><dd>{{range $s.Entreprise.Adresse}}{{.}}<br>{{end}}</dd></div>
+    <div><dt>Horaires</dt><dd>{{$s.Entreprise.Horaires}}</dd></div>
+    <div><dt>Secteur</dt><dd>{{$s.Entreprise.Zone}}</dd></div>
+    <div><dt>Garanties</dt><dd>{{$s.Entreprise.Assurance}}</dd></div>
+  </dl>
+</section>
+{{end}}

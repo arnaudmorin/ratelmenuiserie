@@ -1,0 +1,21 @@
+{{define "content"}}{{$p := .Data.Projet}}
+<article class="wrap project">
+  <a class="back" href="/realisations?c={{$p.Categorie}}">← {{categorie $p.Categorie}}</a>
+  <header class="project__head">
+    <h1>{{$p.Titre}}</h1>
+    {{with $p.Description}}<p class="lead">{{.}}</p>{{end}}
+  </header>
+  <div class="gallery{{if eq (len $p.Photos) 1}} gallery--single{{end}}" data-lightbox>
+    {{range $i, $ph := $p.Photos}}
+    <a href="{{photo "l" $ph}}" class="gallery__item">
+      <img src="{{if eq $i 0}}{{photo "l" $ph}}{{else}}{{photo "s" $ph}}{{end}}" width="{{photoW $ph}}" height="{{photoH $ph}}" alt="{{$p.Titre}}, photo {{plus1 $i}}"{{if gt $i 0}} loading="lazy"{{end}}>
+    </a>
+    {{end}}
+  </div>
+  <nav class="pager" aria-label="Autres réalisations">
+    <a href="/realisations/{{.Data.Precedent.Slug}}" rel="prev"><span>Précédente</span>{{.Data.Precedent.Titre}}</a>
+    <a href="/realisations/{{.Data.Suiv.Slug}}" rel="next"><span>Suivante</span>{{.Data.Suiv.Titre}}</a>
+  </nav>
+</article>
+{{template "cta" .}}
+{{end}}
