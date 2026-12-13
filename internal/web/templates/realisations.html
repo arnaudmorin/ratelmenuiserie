@@ -1,17 +1,22 @@
 {{define "content"}}
-<section class="wrap page-head">
-  <h1>Réalisations</h1>
-  <p class="lead">Un aperçu des meubles, placards, portes et aménagements fabriqués et posés à l’atelier depuis {{.Site.Entreprise.Depuis}}.</p>
-  <nav class="filters" aria-label="Filtrer par catégorie">
-    {{range .Data.Filtres}}
-    <a href="/realisations{{if .Cle}}?c={{.Cle}}{{end}}"{{if .Actif}} aria-current="page"{{end}}>{{.Libelle}} <span>{{.Nombre}}</span></a>
-    {{end}}
-  </nav>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Réalisations</h1>
+    <p class="page-head__lead">Meubles, placards, portes et aménagements fabriqués et posés par l’atelier depuis {{.Site.Entreprise.Depuis}}.</p>
+    <nav class="filters" aria-label="Filtrer par catégorie">
+      {{range .Data.Filtres}}
+      <a href="/realisations{{if .Cle}}?c={{.Cle}}{{end}}"{{if .Actif}} aria-current="page"{{end}}>{{.Libelle}} <span>{{.Nombre}}</span></a>
+      {{end}}
+    </nav>
+  </div>
 </section>
-<section class="wrap section section--tight">
-  <ul class="cards">
-    {{range .Data.Projets}}{{template "card" .}}{{end}}
-  </ul>
+<section class="section section--tight">
+  <div class="wrap">
+    <span class="cote cote--h cote--wide" aria-hidden="true"><span>{{len .Data.Projets}} projets</span></span>
+    <ul class="cards">
+      {{range .Data.Projets}}{{template "card" .}}{{end}}
+    </ul>
+  </div>
 </section>
 {{template "cta" .}}
 {{end}}

@@ -1,64 +1,75 @@
 {{define "content"}}{{$s := .Site}}
-<section class="hero wrap">
-  <div class="hero__text">
-    <p class="eyebrow">{{$s.Accueil.Surtitre}}</p>
-    <h1 class="hero__title">{{$s.Accueil.Titre}}</h1>
-    <p class="lead">{{$s.Accueil.Texte}}</p>
-    <div class="actions">
-      <a class="btn" href="#contact">Demander un devis gratuit</a>
-      <a class="link-arrow" href="/realisations">Voir les réalisations</a>
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="meta">{{$s.Accueil.Surtitre}}</p>
+      <h1>{{$s.Accueil.Titre}}</h1>
+      <p class="hero__lead">{{$s.Accueil.Texte}}</p>
+      <div class="actions">
+        <a class="btn btn--light" href="#contact">Demander un devis gratuit</a>
+        <a class="btn btn--ghost" href="/realisations">Voir les réalisations</a>
+      </div>
     </div>
-    {{with $s.Accueil.Chiffres}}
+    <figure class="drawing">
+      <span class="cote cote--h" aria-hidden="true"><span>sur mesure</span></span>
+      <span class="cote cote--v" aria-hidden="true"><span>toutes essences</span></span>
+      <img src="{{photo "l" $s.Accueil.Photo}}" width="{{photoW $s.Accueil.Photo}}" height="{{photoH $s.Accueil.Photo}}" alt="{{$s.Accueil.Legende}}" fetchpriority="high">
+      {{with $s.Accueil.Legende}}<figcaption class="meta">{{.}}</figcaption>{{end}}
+    </figure>
+  </div>
+  {{with $s.Accueil.Chiffres}}
+  <div class="wrap">
     <dl class="facts">
       {{range .}}<div><dt>{{.Valeur}}</dt><dd>{{.Texte}}</dd></div>{{end}}
     </dl>
-    {{end}}
   </div>
-  <figure class="hero__photo">
-    <img src="{{photo "l" $s.Accueil.Photo}}" width="{{photoW $s.Accueil.Photo}}" height="{{photoH $s.Accueil.Photo}}" alt="{{$s.Accueil.Legende}}" fetchpriority="high">
-    {{with $s.Accueil.Legende}}<figcaption>{{.}}</figcaption>{{end}}
-  </figure>
+  {{end}}
 </section>
 
-<section class="section wrap" id="services">
-  <header class="section__head">
-    <h2>{{$s.Services.Titre}}</h2>
-    <p>{{$s.Services.Intro}}</p>
-  </header>
-  <ol class="services">
-    {{range $i, $sv := $s.Services.Liste}}
-    <li class="service">
-      <span class="service__num">{{pad2 (plus1 $i)}}</span>
-      <div class="service__body">
+<section class="section" id="savoir-faire">
+  <div class="wrap">
+    <header class="head">
+      <h2>{{$s.Services.Titre}}</h2>
+      <p>{{$s.Services.Intro}}</p>
+    </header>
+    <ol class="services">
+      {{range $i, $sv := $s.Services.Liste}}
+      <li class="service">
+        <img src="{{photo "s" $sv.Photo}}" width="{{photoW $sv.Photo}}" height="{{photoH $sv.Photo}}" alt="" loading="lazy">
+        <p class="meta">{{pad2 (plus1 $i)}}</p>
         <h3>{{$sv.Titre}}</h3>
         <p>{{$sv.Texte}}</p>
-        {{with $sv.Exemples}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      </div>
-      <img class="service__photo" src="{{photo "s" $sv.Photo}}" width="{{photoW $sv.Photo}}" height="{{photoH $sv.Photo}}" alt="" loading="lazy">
-    </li>
-    {{end}}
-  </ol>
+        {{with $sv.Exemples}}<ul class="service__list">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      </li>
+      {{end}}
+    </ol>
+  </div>
 </section>
 
 {{with .Data.Featured}}
-<section class="section wrap">
-  <header class="section__head section__head--row">
-    <h2>Quelques réalisations</h2>
-    <a class="link-arrow" href="/realisations">Voir les {{$.Data.Total}} projets</a>
-  </header>
-  <ul class="cards">
-    {{range .}}{{template "card" .}}{{end}}
-  </ul>
+<section class="section section--alt">
+  <div class="wrap">
+    <header class="head head--row">
+      <h2>Quelques réalisations</h2>
+      <a class="link" href="/realisations">Voir les {{$.Data.Total}} projets</a>
+    </header>
+    <ul class="mosaic">
+      {{range .}}{{template "card" .}}{{end}}
+    </ul>
+  </div>
 </section>
 {{end}}
 
-<section class="band">
+<section class="section">
   <div class="wrap">
-    <h2>{{$s.Etapes.Titre}}</h2>
+    <header class="head">
+      <h2>{{$s.Etapes.Titre}}</h2>
+    </header>
+    <span class="cote cote--h cote--wide" aria-hidden="true"><span>de la conception à la pose</span></span>
     <ol class="steps">
       {{range $i, $e := $s.Etapes.Liste}}
       <li>
-        <span class="steps__num">{{pad2 (plus1 $i)}}</span>
+        <p class="meta">{{pad2 (plus1 $i)}}</p>
         <h3>{{$e.Titre}}</h3>
         <p>{{$e.Texte}}</p>
       </li>
@@ -67,32 +78,36 @@
   </div>
 </section>
 
-<section class="section wrap artisan" id="atelier">
-  <div class="artisan__text">
-    <h2>{{$s.Artisan.Titre}}</h2>
-    {{range $s.Artisan.Texte}}<p>{{.}}</p>{{end}}
-    <p class="signature">{{$s.Entreprise.Gerant}}</p>
+<section class="section section--alt" id="atelier">
+  <div class="wrap artisan">
+    <div>
+      <h2>{{$s.Artisan.Titre}}</h2>
+      {{range $s.Artisan.Texte}}<p class="artisan__p">{{.}}</p>{{end}}
+      <p class="meta">{{$s.Entreprise.Gerant}}, fondateur de {{$s.Entreprise.Nom}}</p>
+    </div>
+    {{with $s.Artisan.Essences}}
+    <div class="spec">
+      <p class="meta">Essences travaillées</p>
+      <ul>{{range .}}<li>{{.}}</li>{{end}}</ul>
+    </div>
+    {{end}}
   </div>
-  {{with $s.Artisan.Essences}}
-  <div class="artisan__woods">
-    <h3>Les essences travaillées</h3>
-    <ul class="woods">{{range .}}<li>{{.}}</li>{{end}}</ul>
-  </div>
-  {{end}}
 </section>
 
-<section class="section wrap contact" id="contact">
-  <div class="contact__main">
-    <h2>{{$s.Contact.Titre}}</h2>
-    <p class="lead">{{$s.Contact.Texte}}</p>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact__main">
+      <h2>{{$s.Contact.Titre}}</h2>
+      <p>{{$s.Contact.Texte}}</p>
+    </div>
     <a class="contact__phone" href="tel:{{$s.Entreprise.TelephoneLien}}">{{$s.Entreprise.Telephone}}</a>
     {{with $s.Entreprise.Email}}<a class="contact__mail" href="mailto:{{.}}">{{.}}</a>{{end}}
+    <dl class="contact__info">
+      <div><dt class="meta">Atelier</dt><dd>{{range $s.Entreprise.Adresse}}{{.}}<br>{{end}}</dd></div>
+      <div><dt class="meta">Horaires</dt><dd>{{$s.Entreprise.Horaires}}</dd></div>
+      <div><dt class="meta">Secteur</dt><dd>{{$s.Entreprise.Zone}}</dd></div>
+      <div><dt class="meta">Garanties</dt><dd>{{$s.Entreprise.Assurance}}</dd></div>
+    </dl>
   </div>
-  <dl class="contact__info">
-    <div><dt>Atelier</dt><dd>{{range $s.Entreprise.Adresse}}{{.}}<br>{{end}}</dd></div>
-    <div><dt>Horaires</dt><dd>{{$s.Entreprise.Horaires}}</dd></div>
-    <div><dt>Secteur</dt><dd>{{$s.Entreprise.Zone}}</dd></div>
-    <div><dt>Garanties</dt><dd>{{$s.Entreprise.Assurance}}</dd></div>
-  </dl>
 </section>
 {{end}}

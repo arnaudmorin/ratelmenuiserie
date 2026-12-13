@@ -12,10 +12,9 @@
 <meta property="og:site_name" content="{{.Site.Entreprise.Nom}}">
 <meta property="og:title" content="{{if .Titre}}{{.Titre}}{{else}}{{.Site.Entreprise.Nom}}{{end}}">
 <meta property="og:description" content="{{.Desc}}">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#161513">
 <link rel="icon" href="{{static "favicon.svg"}}" type="image/svg+xml">
-<link rel="preload" href="{{static "fonts/fraunces.woff2"}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{static "fonts/inter.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{static "fonts/instrument-sans.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{static "css/site.css"}}">
 <script src="{{static "js/site.js"}}" defer></script>
 </head>
@@ -24,19 +23,25 @@
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="/" aria-label="{{.Site.Entreprise.Nom}}, accueil">
-      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path class="sq" d="M5 3v24h24"/><path d="M10 27v-3M15 27v-3M20 27v-3M25 27v-3M5 8h3M5 13h3M5 18h3"/></svg>
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v18h18"/><path class="ticks" d="M8 20v-3M12 20v-3M16 20v-3M4 6h3M4 10h3M4 14h3"/></svg>
       <span>{{.Site.Entreprise.Nom}}</span>
     </a>
     <nav class="nav" aria-label="Menu principal">
-      <a href="/#services">Savoir-faire</a>
-      <a href="/realisations"{{if eq .Nav "realisations"}} aria-current="page"{{end}}>Réalisations</a>
-      <a href="/#atelier">L’artisan</a>
-      <a href="/#contact">Contact</a>
+        <a href="/#savoir-faire">Savoir-faire</a>
+        <a href="/realisations"{{if eq .Nav "realisations"}} aria-current="page"{{end}}>Réalisations</a>
+        <a href="/#atelier">L’artisan</a>
+        <a href="/#contact">Contact</a>
     </nav>
-    <a class="btn btn--small" href="tel:{{.Site.Entreprise.TelephoneLien}}">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h-2a1.5 1.5 0 0 0-1.5 1.6C3.8 13 11 20.2 18.9 20.9a1.5 1.5 0 0 0 1.6-1.5v-2a1.5 1.5 0 0 0-1.1-1.4l-2.7-.8a1.5 1.5 0 0 0-1.5.4l-1.1 1.1a12 12 0 0 1-5.8-5.8l1.1-1.1a1.5 1.5 0 0 0 .4-1.5l-.8-2.7a1.5 1.5 0 0 0-1.4-1.1Z"/></svg>
-      <span>{{.Site.Entreprise.Telephone}}</span>
-    </a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span></summary>
+      <nav class="menu__nav" aria-label="Menu">
+        <a href="/#savoir-faire">Savoir-faire</a>
+        <a href="/realisations"{{if eq .Nav "realisations"}} aria-current="page"{{end}}>Réalisations</a>
+        <a href="/#atelier">L’artisan</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </details>
+    <a class="btn btn--light btn--small" href="tel:{{.Site.Entreprise.TelephoneLien}}">{{.Site.Entreprise.Telephone}}</a>
   </div>
 </header>
 <main id="contenu">
@@ -44,18 +49,10 @@
 </main>
 <footer class="foot">
   <div class="wrap foot__in">
-    <div>
-      <p class="foot__name">{{.Site.Entreprise.Nom}}</p>
-      <p>{{.Site.Entreprise.Metier}}<br>{{range .Site.Entreprise.Adresse}}{{.}}<br>{{end}}</p>
-    </div>
-    <div>
-      <p><a href="tel:{{.Site.Entreprise.TelephoneLien}}">{{.Site.Entreprise.Telephone}}</a>{{with .Site.Entreprise.Email}}<br><a href="mailto:{{.}}">{{.}}</a>{{end}}</p>
-      <p>{{.Site.Entreprise.Horaires}}</p>
-    </div>
-    <div>
-      <p>{{.Site.Entreprise.Assurance}}<br>SIRET {{.Site.Entreprise.Siret}}</p>
-      <p>© {{year}} {{.Site.Entreprise.Nom}} · <a href="/mentions-legales">Mentions légales</a></p>
-    </div>
+    <p class="foot__brand">{{.Site.Entreprise.Nom}}</p>
+    <p>{{range $i, $l := .Site.Entreprise.Adresse}}{{if $i}}, {{end}}{{$l}}{{end}}</p>
+    <p>SIRET {{.Site.Entreprise.Siret}} · {{.Site.Entreprise.Assurance}}</p>
+    <p>© {{year}} · <a href="/mentions-legales">Mentions légales</a></p>
   </div>
 </footer>
 </body>
