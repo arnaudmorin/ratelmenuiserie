@@ -58,7 +58,9 @@ cp deploy/nginx.conf /etc/nginx/sites-enabled/dev.ratelmenuiserie.fr
 nginx -t && systemctl reload nginx
 certbot --nginx -d dev.ratelmenuiserie.fr
 
-make deployhook   # builds ./deployhook with Docker
+# build the webhook receiver with Docker (no Go nor make on the server)
+docker run --rm -v "$PWD":/src -w /src -e CGO_ENABLED=0 golang:1.26-alpine \
+  go build -buildvcs=false -trimpath -ldflags="-s -w" -o deployhook ./cmd/deployhook
 install -m 0755 deployhook /usr/local/bin/ratelmenuiserie-deployhook
 install -m 0600 /dev/null /etc/ratelmenuiserie-deployhook.env
 echo "DEPLOY_SECRET=$(openssl rand -hex 24)" > /etc/ratelmenuiserie-deployhook.env
