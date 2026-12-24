@@ -14,6 +14,15 @@
 # Les projets apparaissent dans l'ordre de ce fichier : mettre les plus
 # récents en haut.
 
+- titre: "Escalier pin"
+  categorie: mobilier
+  description: "Excalier 1/4 tournant en pin sylvestre"
+  accueil: true
+  photos:
+    - escalier pin-1.jpg
+    - escalier pin-2.jpg 
+    - escalier pin-3.jpg
+    
 - titre: "Coffre en noyer"
   categorie: mobilier
   description: "Coffre en noyer"
