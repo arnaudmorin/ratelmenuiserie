@@ -30,6 +30,15 @@
   photos:
     - coffre noyer-1.jpg
     - coffre noyer-2.jpg 
+
+- titre: "Placard sous escalier"
+  categorie: mobilier
+  description: "Placard en MDF avec portes et tiroirs"
+  accueil: true
+  photos:
+    - placard sous escalier-1.jpg
+    - placard sous escalier-2.jpg
+    - placard sous escalier-3.jpg
     
 - titre: "Buffet et étagères"
   categorie: mobilier
