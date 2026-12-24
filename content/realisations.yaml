@@ -13,6 +13,15 @@
 #
 # Les projets apparaissent dans l'ordre de ce fichier : mettre les plus
 # récents en haut.
+
+- titre: "Coffre en noyer"
+  categorie: mobilier
+  description: "Coffre en noyer"
+  accueil: true
+  photos:
+    - coffre-noyer-1.jpg
+    
+    
 - titre: "Buffet et étagères"
   categorie: mobilier
   description: "Buffet et étagères en pin Sylvestre."
