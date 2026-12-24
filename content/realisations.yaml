@@ -13,7 +13,15 @@
 #
 # Les projets apparaissent dans l'ordre de ce fichier : mettre les plus
 # récents en haut.
-
+- titre: "Buffet et étagères"
+  categorie: mobilier
+  description: "Buffet et étagères en pin Sylvestre."
+  accueil: true
+  photos:
+    - buffet-1.jpg
+    - buffet-2.jpg
+    - buffet-3.jpg
+    
 - titre: "Vaisselier"
   categorie: mobilier
   description: "Vaisselier patiné blanc, portes vitrées et tiroirs."
